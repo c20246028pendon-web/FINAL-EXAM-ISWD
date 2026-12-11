@@ -1,0 +1,26 @@
+---
+import type { Festival } from '../data/festivals';
+
+interface Props {
+	festival: Festival;
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="landmark-card festival-card">
+	<div class="landmark-image">
+		<img class="landmark-photo" src={festival.image} alt={festival.alt} loading="lazy" />
+		<span class="festival-date">{festival.season}</span>
+		<a class="photo-credit" href={festival.photoSource} target="_blank" rel="noreferrer">
+			Photo: {festival.photoCredit}
+		</a>
+	</div>
+	<div class="card-info">
+		<div>
+			<p class="card-place">{festival.place}</p>
+			<h3>{festival.name}</h3>
+		</div>
+		<p class="card-description">{festival.description}</p>
+	</div>
+</article>

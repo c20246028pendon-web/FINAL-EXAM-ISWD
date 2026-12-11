@@ -1,75 +1,18 @@
 ---
-const landmarks = [
-	{
-		number: '01',
-		name: 'Cagsawa Ruins',
-		place: 'Daraga, Albay',
-		description: 'A church tower standing in the shadow of Mayon—a poignant window into the region’s past.',
-		image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Cagsawa_ruins.jpg/960px-Cagsawa_ruins.jpg',
-		alt: 'The bell tower of Cagsawa Ruins with Mayon in the background',
-		photoCredit: 'Alienscream · CC BY-SA 3.0',
-		photoSource: 'https://commons.wikimedia.org/wiki/File:Cagsawa_ruins.jpg',
-	},
-	{
-		number: '02',
-		name: 'Daraga Church',
-		place: 'Daraga, Albay',
-		description: 'Baroque stonework, centuries of stories, and one of the most beautiful views of the volcano.',
-		image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/The_Daraga_Church_in_Albay_Province.jpg/330px-The_Daraga_Church_in_Albay_Province.jpg',
-		alt: 'The historic Daraga Church in Albay',
-		photoCredit: 'Chito64 · CC BY-SA 4.0',
-		photoSource: 'https://commons.wikimedia.org/wiki/File:The_Daraga_Church_in_Albay_Province.jpg',
-	},
-	{
-		number: '03',
-		name: 'Sumlang Lake',
-		place: 'Camalig, Albay',
-		description: 'Take the water slowly: bamboo rafts, reflections, and the mountain watching over it all.',
-		image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Mayon_at_Sumlang_Lake.jpg/960px-Mayon_at_Sumlang_Lake.jpg',
-		alt: 'Mayon Volcano viewed from Sumlang Lake',
-		photoCredit: 'MarvinBikolano · CC BY-SA 4.0',
-		photoSource: 'https://commons.wikimedia.org/wiki/File:Mayon_at_Sumlang_Lake.jpg',
-	},
-	{
-		number: '04',
-		name: 'Hoyop-Hoyopan Cave',
-		place: 'Camalig, Albay',
-		description: 'Cool limestone chambers shaped by time, with a little local legend around every turn.',
-		image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Mayon_Volcano_View_at_Hoyop-Hoyopan_Cave.jpg/960px-Mayon_Volcano_View_at_Hoyop-Hoyopan_Cave.jpg',
-		alt: 'Mayon Volcano viewed from Hoyop-Hoyopan Cave',
-		photoCredit: 'Christopher Punzalan · CC BY-SA 4.0',
-		photoSource: 'https://commons.wikimedia.org/wiki/File:Mayon_Volcano_View_at_Hoyop-Hoyopan_Cave.jpg',
-	},
-];
+import LandmarkCard from '../components/LandmarkCard.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks';
 ---
 
-<section class="landmarks section-wrap" id="landmarks" aria-labelledby="landmarks-title">
-	<div class="section-heading">
-		<div>
-			<p class="eyebrow"><span></span> OUT THERE, WAITING</p>
-			<h2 id="landmarks-title">The good places.</h2>
-		</div>
-		<p class="heading-aside">Four little reasons to<br />take the scenic route.</p>
-	</div>
+<Section
+	id="landmarks"
+	titleId="landmarks-title"
+	eyebrow="OUT THERE, WAITING"
+	title="The good places."
+	sectionClass="landmarks"
+>
+	<p slot="aside" class="heading-aside">More reasons to<br />take the scenic route.</p>
 	<div class="landmark-grid">
-		{landmarks.map((landmark) => (
-			<article class="landmark-card">
-				<div class="landmark-image">
-					<img class="landmark-photo" src={landmark.image} alt={landmark.alt} loading="lazy" />
-					<span class="card-number">{landmark.number}</span>
-					<span class="card-arrow" aria-hidden="true">↗</span>
-					<a class="photo-credit" href={landmark.photoSource} target="_blank" rel="noreferrer">
-						Photo: {landmark.photoCredit}
-					</a>
-				</div>
-				<div class="card-info">
-					<div>
-						<p class="card-place">{landmark.place}</p>
-						<h3>{landmark.name}</h3>
-					</div>
-					<p class="card-description">{landmark.description}</p>
-				</div>
-			</article>
-		))}
+		{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
 	</div>
-</section>
+</Section>

@@ -1,5 +1,6 @@
 ---
 import Navbar from './navbar.astro';
+import ThemeToggle from './ThemeToggle.astro';
 const homePrefix = Astro.url.pathname === '/' ? '' : '/';
 ---
 
@@ -10,4 +11,5 @@ const homePrefix = Astro.url.pathname === '/' ? '' : '/';
 	</a>
 	<Navbar />
 	<a class="header-cta" href="/landmark">The field guide <span aria-hidden="true">↗</span></a>
+	<ThemeToggle />
 </header>

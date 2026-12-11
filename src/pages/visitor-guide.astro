@@ -1,5 +1,6 @@
 ---
-import InquiryForm from '../sections/InquiryForm.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
 import VisitorGuide from '../sections/VisitorGuide.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -9,7 +10,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="Plan a thoughtful visit to Legazpi and Albay with tips for exploring landmarks and local festivals."
 >
 	<main>
+		<PageHeader
+			eyebrow="PLAN YOUR VISIT"
+			title="Make the most of your Albay visit."
+			description="A few thoughtful details can leave more room for the places, celebrations, and unhurried moments."
+		/>
 		<VisitorGuide />
-		<InquiryForm />
+		<ContactForm />
 	</main>
 </BaseLayout>

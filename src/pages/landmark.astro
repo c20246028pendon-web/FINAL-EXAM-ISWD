@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import Myservices from '../sections/Myservices.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -8,6 +9,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="Explore the landmarks of Albay, including Cagsawa Ruins, Daraga Church, Sumlang Lake, and Hoyop-Hoyopan Cave."
 >
 	<main>
+		<PageHeader
+			eyebrow="ALBAY LANDMARKS"
+			title="Places worth the detour."
+			description="Explore the landscapes, landmarks, and viewpoints that make Albay unforgettable."
+		/>
 		<Myservices />
 	</main>
 </BaseLayout>

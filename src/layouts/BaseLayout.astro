@@ -16,8 +16,12 @@ const { title, description } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#f5f2e9" />
+		<meta name="theme-color" content="#f5f3ee" />
 		<meta name="description" content={description} />
+		<script is:inline>
+			const savedTheme = localStorage.getItem('albay-theme');
+			document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+		</script>
 		<link rel="preconnect" href="https://upload.wikimedia.org" />
 		<link rel="preconnect" href="https://thumb.wikimedia.org" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />

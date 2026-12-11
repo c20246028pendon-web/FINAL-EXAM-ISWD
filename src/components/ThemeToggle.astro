@@ -1,0 +1,40 @@
+<button
+	class="theme-toggle"
+	id="theme-toggle"
+	type="button"
+	aria-label="Switch to dark mode"
+	aria-pressed="false"
+	title="Toggle dark mode"
+>
+	<span aria-hidden="true">◐</span>
+</button>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+
+	if (!toggle) {
+		throw new Error('The theme toggle button is missing.');
+	}
+
+	const icon = toggle.querySelector<HTMLSpanElement>('span');
+
+	if (!icon) {
+		throw new Error('The theme toggle icon is missing.');
+	}
+
+	const syncThemeToggle = () => {
+		const isDark = document.documentElement.dataset.theme === 'dark';
+		toggle.setAttribute('aria-pressed', String(isDark));
+		toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+		icon.textContent = isDark ? '☼' : '◐';
+	};
+
+	syncThemeToggle();
+
+	toggle.addEventListener('click', () => {
+		const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = nextTheme;
+		localStorage.setItem('albay-theme', nextTheme);
+		syncThemeToggle();
+	});
+</script>

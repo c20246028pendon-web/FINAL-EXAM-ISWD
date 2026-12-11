@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 import Project from '../sections/Project.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -8,6 +9,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 	description="Celebrate Albay's Ibalong and Magayon festivals, and discover the stories and traditions of Bicol."
 >
 	<main>
+		<PageHeader
+			eyebrow="FESTIVALS & TRADITIONS"
+			title="Celebrate the stories of Albay."
+			description="Discover local festivals that bring Bicolano stories, music, and traditions to life."
+		/>
 		<Project />
 	</main>
 </BaseLayout>
