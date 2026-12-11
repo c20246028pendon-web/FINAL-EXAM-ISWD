@@ -12,9 +12,13 @@ const { festival } = Astro.props;
 	<div class="landmark-image">
 		<img class="landmark-photo" src={festival.image} alt={festival.alt} loading="lazy" />
 		<span class="festival-date">{festival.season}</span>
-		<a class="photo-credit" href={festival.photoSource} target="_blank" rel="noreferrer">
-			Photo: {festival.photoCredit}
-		</a>
+		{festival.photoSource ? (
+			<a class="photo-credit" href={festival.photoSource} target="_blank" rel="noreferrer">
+				Photo: {festival.photoCredit}
+			</a>
+		) : (
+			<span class="photo-credit">Photo: {festival.photoCredit}</span>
+		)}
 	</div>
 	<div class="card-info">
 		<div>

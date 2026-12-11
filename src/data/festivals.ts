@@ -7,7 +7,7 @@ export interface Festival {
 	image: string;
 	alt: string;
 	photoCredit: string;
-	photoSource: string;
+	photoSource?: string;
 }
 
 export const festivals: Festival[] = [
@@ -39,10 +39,9 @@ export const festivals: Festival[] = [
 		place: 'Ligao City, Albay',
 		season: 'CHECK LOCAL DATES',
 		description: 'Ligao’s city celebration honors local identity and the community’s traditions.',
-		image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Munisipyo_kan_Ligao.JPG/960px-Munisipyo_kan_Ligao.JPG',
-		alt: 'The old municipal hall in Ligao City, home of the Tabak Festival',
-		photoCredit: 'Ringer · CC BY-SA 3.0',
-		photoSource: 'https://commons.wikimedia.org/wiki/File:Munisipyo_kan_Ligao.JPG',
+		image: '/images/tabak-festival.png',
+		alt: 'Dancers in colorful costumes perform at the Tabak Festival in Ligao City',
+		photoCredit: 'Image provided by site owner',
 	},
 	{
 		number: '04',
@@ -50,9 +49,8 @@ export const festivals: Festival[] = [
 		place: 'Santo Domingo, Albay',
 		season: 'MAY',
 		description: 'A celebration of the beloved Bicolano song and its composer, Potenciano V. Gregorio Sr.',
-		image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Sto._Domingo%2C_Albay_church_%28S._Ciencia%29_-_Flickr.jpg/960px-Sto._Domingo%2C_Albay_church_%28S._Ciencia%29_-_Flickr.jpg',
-		alt: 'The parish church in Santo Domingo, Albay, the hometown of Sarung Banggi composer Potenciano Gregorio',
-		photoCredit: 'Shubert Ciencia · CC BY 2.0',
-		photoSource: 'https://commons.wikimedia.org/wiki/File:Sto._Domingo,_Albay_church_(S._Ciencia)_-_Flickr.jpg',
+		image: '/images/sarung-banggi-festival.png',
+		alt: 'Performers in colorful costumes dance at the Sarung Banggi Festival in Albay',
+		photoCredit: 'Image provided by site owner',
 	},
 ];
