@@ -1,0 +1,41 @@
+<section class="inquiry-section section-wrap" id="contact" aria-labelledby="inquiry-title">
+	<div class="inquiry-copy">
+		<p class="eyebrow"><span></span> GET IN TOUCH</p>
+		<h2 id="inquiry-title">Have a question<br />about <em>Albay?</em></h2>
+		<p>Send us a note about your visit, the landmarks, or local festivals.</p>
+	</div>
+	<form class="inquiry-form" id="visitor-inquiry-form" method="post" action="/visitor-guide">
+		<div class="form-field">
+			<label for="inquiry-name">Name</label>
+			<input id="inquiry-name" name="name" type="text" autocomplete="name" required />
+		</div>
+		<div class="form-field">
+			<label for="inquiry-email">Email address</label>
+			<input id="inquiry-email" name="email" type="email" autocomplete="email" required />
+		</div>
+		<div class="form-field">
+			<label for="inquiry-message">Message</label>
+			<textarea id="inquiry-message" name="message" rows="5" required></textarea>
+		</div>
+		<button class="button button-light" type="submit">
+			Send message <span aria-hidden="true">↗</span>
+		</button>
+		<p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite">
+			This form is not connected to an email service yet, so inquiries cannot be sent.
+		</p>
+	</form>
+</section>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('#visitor-inquiry-form');
+	const status = document.querySelector<HTMLParagraphElement>('#inquiry-status');
+
+	if (!form || !status) {
+		throw new Error('The visitor inquiry form or its status message is missing.');
+	}
+
+	form.addEventListener('submit', (event) => {
+		event.preventDefault();
+		status.textContent = 'Your inquiry was not sent because no email destination is configured.';
+	});
+</script>

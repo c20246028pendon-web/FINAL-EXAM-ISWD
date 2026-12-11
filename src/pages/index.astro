@@ -1,16 +1,25 @@
 ---
+import About from '../sections/About.astro';
+import Contact from '../sections/Contact.astro';
+import Hero from '../sections/Hero.astro';
+import InquiryForm from '../sections/InquiryForm.astro';
+import Myservices from '../sections/Myservices.astro';
+import Project from '../sections/Project.astro';
+import VisitorGuide from '../sections/VisitorGuide.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Legazpi & Albay — Find your way to Bicol"
+	description="Find your way to Legazpi and Albay, Bicol: Mayon Volcano, Cagsawa Ruins, local festivals, and the places in between."
+>
+	<main>
+		<Hero />
+		<About />
+		<Myservices />
+		<Project />
+		<VisitorGuide />
+		<Contact />
+		<InquiryForm />
+	</main>
+</BaseLayout>
