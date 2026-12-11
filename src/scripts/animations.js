@@ -15,8 +15,18 @@ function animateHomeIntro(isMobile) {
 	const title = hero.querySelector('h1');
 	const subtitle = hero.querySelector('.hero-copy');
 	const buttons = hero.querySelectorAll('.hero-content .button');
+	const image = hero.querySelector('.hero-image');
 	const distance = isMobile ? 18 : 30;
 	const timeline = gsap.timeline();
+
+	if (image) {
+		gsap.fromTo(
+			image,
+			{ scale: 1.09 },
+			{ scale: 1.015, duration: 1.8, ease: 'power2.out' },
+			0,
+		);
+	}
 
 	if (title) {
 		timeline.fromTo(
@@ -67,7 +77,13 @@ function animatePageHeader(isMobile) {
 }
 
 function animateReveals(isMobile) {
-	const elements = gsap.utils.toArray('.reveal');
+	const elements = [
+		...new Set(
+			gsap.utils.toArray(
+				'.reveal, .intro-copy, .section-heading, .page-header > *, .visitor-guide-intro > *, .guide-card, .inquiry-copy, .inquiry-form, .visit h2, .visit .button',
+			),
+		),
+	];
 
 	if (elements.length === 0) return;
 
@@ -88,7 +104,26 @@ function animateReveals(isMobile) {
 		},
 	});
 
+	const fallback = window.setTimeout(() => {
+		const remaining = elements.filter((element) => {
+			const rect = element.getBoundingClientRect();
+			return rect.top < window.innerHeight || rect.bottom < 0;
+		});
+		if (remaining.length > 0) {
+			tweens.push(gsap.to(remaining, {
+				autoAlpha: 1,
+				y: 0,
+				duration: 0.5,
+				stagger: 0.05,
+				ease: 'power2.out',
+			}));
+		}
+	}, 1500);
+
+	window.requestAnimationFrame(() => ScrollTrigger.refresh());
+
 	return () => {
+		window.clearTimeout(fallback);
 		tweens.forEach((tween) => tween.revert());
 		triggers.forEach((trigger) => trigger.kill());
 	};
